@@ -1,66 +1,60 @@
 /* eslint-disable react-hooks/refs */
 import { useCallback, useState, useRef, useEffect } from "react";
-
+// Is Test All Keyboard
 const isKeyboardCodeAllowed = (code: string) => {
   return (
     code.startsWith("Key") ||
     code.startsWith("Digit") ||
     code === "Backspace" ||
-    code === "Space"
+    code === "Space" ||
+    code === "ShiftLeft"
   );
 };
 
 const useTyping = (enable: boolean) => {
-    const [cursor, setCursor] = useState(0);
-    const [typed, setTyped] = useState<string>("");
-    const totalTyped = useRef(0);
-    
-    const keydownHandler = useCallback(({ key, code }: KeyboardEvent) => {
+  const [cursor, setCursor] = useState(0);
+  const [typed, setTyped] = useState<string>("");
+  const totalTyped = useRef(0);
 
-        if(!enable || !isKeyboardCodeAllowed(code)) {
-            return;
-        }
+  const keydownHandler = useCallback(({ key, code }: KeyboardEvent) => {
 
-       switch (key) {
-        case "Backspace":
-          setTyped((prev) => prev.slice(0, -1));
-          setCursor((cursor) => cursor - 1);
-          totalTyped.current -= 1;
-          break;
-            default:
-            setTyped((prev) => prev.concat(key));
-            setCursor((cursor) => cursor + 1);
-            totalTyped.current += 1;
-        }
+    if (!enable || !isKeyboardCodeAllowed(code)) {
+      return;
+    }
+    switch (key) {
+      case "Backspace":
+        setTyped((prev) => prev.slice(0, -1));
+        setCursor((cursor) => cursor - 1);
+        totalTyped.current -= 1;
+        break;
+      default:
+        setTyped((prev) => prev.concat(key));
+        setCursor((cursor) => cursor + 1);
+        totalTyped.current += 1;
+    }
 
-    }, [enable]);
+  }, [enable]);
 
-    const clearTyped = useCallback(() => {
-        setTyped("");
-        setCursor(0);
-    }, []);
+  const clearTyped = useCallback(() => {
+    setTyped("");
+    setCursor(0);
+  }, []);
 
-    const resetTotalTyped = useCallback(() => {
-        totalTyped.current = 0;
-    }, []);
+  const resetTotalTyped = useCallback(() => totalTyped.current = 0, []);
 
-    useEffect(() => {
-        window.addEventListener("keydown", keydownHandler);
-        // Remove event listeners on cleanup
-        return () => {
-        window.removeEventListener("keydown", keydownHandler);
-        };
+  useEffect(() => {
+    window.addEventListener("keydown", keydownHandler);
+    // Remove event listeners on cleanup
+    return () => window.removeEventListener("keydown", keydownHandler);
   }, [keydownHandler]);
 
-
-
-    return {
-        typed,
-        cursor,
-        clearTyped,
-        resetTotalTyped,
-        totalTyped: totalTyped.current,
-    }
+  return {
+    typed,
+    cursor,
+    clearTyped,
+    resetTotalTyped,
+    totalTyped: totalTyped.current,
+  }
 
 }
 

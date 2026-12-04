@@ -6,11 +6,11 @@ const bebas = Bebas_Neue({
     subsets: ["latin"],
 });
 
-function Hero({ css }: { css: string }) {
+function Hero() {
     return (
-        <div className={`${css} max-[900px]:flex-col-reverse bg-white dark:bg-[#161b22]`}>
+        <div className="css flex items-center justify-between py-12 max-[900px]:flex-col-reverse bg-background-two">
             <div className="flex flex-col gap-2">
-                <h1 className={`text-[#192060] font-bold text-4xl max-[500px]:text-center ${bebas.className}`}>About SoulsType</h1>
+                <h1 className={`text-main font-bold text-4xl max-[500px]:text-center ${bebas.className}`}>About SoulsType</h1>
                 <p className="text-gray-500 text-[16px] max-w-90 max-[500px]:text-center">SoulsType helps you improve your typing speed and accuracy through clean, distraction-free practice and detailed performance tracking.</p>
             </div>
             <div>

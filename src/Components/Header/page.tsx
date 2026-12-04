@@ -15,11 +15,11 @@ function Header() {
     <header className='bg-[#192060] flex justify-between'>
       <div className={css}>
         <div className="text-white text-2xl font-bold">
-          <Link href="/"><h1 className={`${bebas.className} flex items-center gap-1`}><Keyboard />Souls Type</h1></Link>
+          <Link href="/"><h1 className={`${bebas.className} flex items-center gap-1`}><Keyboard />Souls <span className="text-[#f7b722]">Type</span></h1></Link>
         </div>
         <div className="flex items-center gap-2 text-white">
           <ThemeButton />
-          <div className="flex gap-1">
+          <div className="flex gap-1 border-l border-l-gray-700">
             <User />
             <Link className="hover:underline duration-300" href="/login">Login</Link>
             |

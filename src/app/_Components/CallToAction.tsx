@@ -9,12 +9,12 @@ const bebas = Bebas_Neue({
     subsets: ["latin"],
 });
 
-const CallToAction = ({css}: {css: string}) => {
+const CallToAction = () => {
   return (
-    <div className={`${css} flex-col gap-2`}>
-        <h1 className={`text-3xl font-bold text-center text-[#192060] ${bebas.className}`}>Ready to Improve Your Typing Speed?</h1>
-        <button className="bg-[#192060] mt-2.5 w-fit text-white py-2 px-4 rounded-md duration-300 cursor-pointer hover:bg-[#192060]/80">
-          <Link href="/level">Start Practice</Link>
+    <div className="css items-center justify-between flex flex-col gap-2">
+        <h1 className={`text-3xl font-bold text-center text-main ${bebas.className}`}>Ready to Improve Your Typing Speed?</h1>
+        <button className="bg-main mt-2.5 w-fit text-white py-2 px-4 rounded-md duration-300 cursor-pointer hover:bg-main/80">
+          <Link href="/practice?practiceId=1">Start Practice</Link>
         </button>
     </div>
   )

@@ -11,7 +11,7 @@ export default function ThemeButton() {
       onClick={() =>
         setTheme(theme === "dark" ? "light" : "dark")
       }
-      className="p-1.5 border border-white rounded-md cursor-pointer"
+      className="p-1.5 border border-white rounded-full cursor-pointer"
     >
       {theme === "dark" ? <Sun/> : <Moon/>}
     </button>
