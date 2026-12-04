@@ -23,7 +23,7 @@ const Form = () => {
             <div className="flex flex-col gap-1.5">
                 <h3 className="font-medium">User Name :</h3>
                 <input type="text" name="name" value={values.name || ""} onChange={handleChange} className="bg-background pt-2 pb-2 pl-3 pr-3 font-medium rounded-md border-none outline-none" />
-                <p className="text-red-600">{errors.name}</p>
+                {/* <p className="text-red-600">{errors.name}</p> */}
             </div>
             <div className="flex flex-col gap-1.5">
                 <h3 className="font-medium">Email :</h3>
