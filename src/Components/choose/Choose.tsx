@@ -1,4 +1,5 @@
 import { Bebas_Neue } from "next/font/google";
+import { ReactNode } from "react";
 
 
 const bebas = Bebas_Neue({
@@ -8,7 +9,7 @@ const bebas = Bebas_Neue({
 
 function Choose({ data, title, text }
     :
-    { data: object, title: string, text: string }) {
+    { data: { id: string | number; icon: ReactNode; title: string; description: string }[], title: string, text: string }) {
 
     return (
         <div className="css flex-col gap-2">
