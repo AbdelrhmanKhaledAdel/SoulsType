@@ -1,5 +1,5 @@
 
-export const validateName = (name) => {
+export const validateName = (name: { trim: () => { (): unknown; new(): unknown; length: number; }; }) => {
   if (!name.trim()) return "Name is required";
   if (name.trim().length < 3)
     return "Name must be at least 3 characters";
@@ -7,7 +7,7 @@ export const validateName = (name) => {
   return "";
 };
 
-export const validateEmail = (email) => {
+export const validateEmail = (email: string) => {
   if (!email.trim()) return "Email is required";
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,8 +17,8 @@ export const validateEmail = (email) => {
 
   return "";
 };
-
-export const validatePassword = (password) => {
+  
+export const validatePassword = (password: string) => {
   if (!password) return "Password is required";
 
   if (password.length < 8)
@@ -37,8 +37,8 @@ export const validatePassword = (password) => {
 };
 
 export const validateConfirmPassword = (
-  password,
-  confirmPassword
+  password: unknown,
+  confirmPassword: unknown
 ) => {
   if (!confirmPassword)
     return "Please confirm your password";
