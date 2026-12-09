@@ -236,8 +236,8 @@ const TENDONS = [
 /* ------------------------------------------------------------------ */
 
 const LEFT_X = 30; // left hand is shifted right by this much
-const MIRROR_X = 570; // right hand = left hand mirrored around x = 285
-const VIEW = "40 40 520 380";
+const MIRROR_X = 940; // right hand = left hand mirrored around x = 285
+const VIEW = "40 40 900 380";
 
 const placeX = (side: "left" | "right", x: number) =>
   side === "left" ? x + LEFT_X : MIRROR_X - x;
@@ -406,7 +406,7 @@ export default function HandsGuide({
   activeKey,
   activeFinger,
   color = "#334155",
-  activeColor = "#f59e0b",
+  activeColor = "#f7b722",
   showKeys = true,
   className,
 }: FingerMapProps) {

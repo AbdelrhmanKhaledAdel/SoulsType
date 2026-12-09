@@ -1,7 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-
-import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { RotateCw, ArrowLeft } from "lucide-react";
@@ -14,39 +11,21 @@ import { levels } from "../../data/levels"
 import Link from "next/link";
 import VirtualKeyboard from "./_Components/VirtualKeyboard";
 import HandsGuide from "./_Components/HandsGuide";
-import { recordWeakKeyError } from "@/utils/weakKeys";
-import { letterLessons } from "@/data/data";
-
 
 const Practice = () => {
     const searchParams = useSearchParams();
     const level = searchParams.get("practiceId");
-    
+
     const currentLevel = levels.find(
         (item) => item.id === Number(level)
     );
+
     const { state, words, timeLeft, typed, errors, totalTyped, restart } = useEngine({
-        TimeCount: currentLevel?.duration ?? 30,
+        TimeCount: currentLevel?.duration ?? 90,
         wordCount: currentLevel?.wordCount ?? 15,
         params: level
     });
 
-    const isRunning = state === "run";
-
-    useEffect(() => {
-        // If State = finish 
-        const preventSpaceScroll = (e: { code: string; preventDefault: () => any }) => {
-            if (isRunning && e.code === "Space") return e.preventDefault();
-        };
-        window.addEventListener("keydown", preventSpaceScroll);
-        return () => {
-            window.removeEventListener("keydown", preventSpaceScroll)
-        }
-    }, [isRunning]);
-
-    useEffect(() => {
-        recordWeakKeyError(typed, words);
-    },[typed, words]);
 
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
@@ -54,7 +33,7 @@ const Practice = () => {
 
     return (
         <main>
-            <div className=" flex css flex-col gap-2.5 bg-background-two">
+            <div className=" flex css flex-col gap-2.5 bg-background-two overflow-hidden">
                 <Link href="/level"><button className="bg-[#192060] text-white py-2 w-fit px-4 rounded-md flex items-center gap-1.5 cursor-pointer duration-300 hover:bg-main/80"><ArrowLeft /></button></Link>
                 <div className="flex items-center flex-col gap-2.5">
                     <div className="bg-background py-3 px-4 rounded-md w-full h-fit">
@@ -85,7 +64,7 @@ const Practice = () => {
                                 className="mt-4"
                             /> : <div className="css pb-20! relative">
                                 <VirtualKeyboard userInput={typed} />
-                                <HandsGuide activeKey={typed} className="w-full max-w-2xl" />
+                                <HandsGuide activeKey={typed.at(-1)} className="w-full max-w-4xl absolute top-3/12 left-15.5" />
                             </div>
                     }
                 </div>

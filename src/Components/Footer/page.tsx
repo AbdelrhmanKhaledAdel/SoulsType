@@ -13,10 +13,10 @@ function Footer() {
 
   return (
     <footer>
-      <div className={` ${css} gap-2 bg-[#192060] max-[700px]:grid-cols-2 max-[500px]:grid-cols-1`}>
+      <div className={` ${css} gap-2 bg-main max-[700px]:grid-cols-2 max-[500px]:grid-cols-1`}>
         <div className="flex flex-col gap-1.5">
           <div className="text-white text-3xl font-bold">
-            <Link href="/"><h1 className={`${bebas.className} flex items-center gap-1`}><Keyboard size={33} />Souls Type</h1></Link>
+            <Link href="/"><h1 className={`${bebas.className} flex items-center gap-1`}><Keyboard size={33} />Souls <span className="text-[#f7b722]">Type</span></h1></Link>
           </div>
           <p className="text-white text-sm">Improve your typing speed with <br /> real-time feedback and detailed <br /> performance statistics.</p>
         </div>

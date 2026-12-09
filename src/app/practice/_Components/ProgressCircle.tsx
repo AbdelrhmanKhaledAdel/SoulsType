@@ -37,7 +37,7 @@ const ProgressCircle = ({ progress, color, title }: { progress: number; color: s
           {title}
         </span>
         <span className={`${color === "#0f21c7" ? "text-[#0f21c7]" : `text-${color}-500`} text-[16px] font-semibold`}>
-          {progress.toFixed(0)} {"%"}
+          {progress.toFixed(0)} {title === "Accuracy" ? "%":""}
         </span>
       </div>
     </div>

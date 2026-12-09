@@ -4,6 +4,7 @@ import useCountDwonTimer from "./useCountDwonTimer";
 import useTyping from "./useTyping";
 import { countErrors } from "@/utils/calculateAccuracy";
 import { useWords } from "./useWords";
+import { recordWeakKeyError } from "@/utils/weakKeys";
 // If Finished & Start Testing
 export type State = "start" | "run" | "finish";
 
@@ -39,6 +40,22 @@ const useEngine = ({ TimeCount, wordCount, params }: { TimeCount: number, wordCo
         }
     }, [timeLeft, sumErrors]);
 
+    const isRunning = state === "run";
+    useEffect(() => {
+        // If State = finish 
+        const preventSpaceScroll = (e: { code: string; preventDefault: () => unknown }) => {
+            if (isRunning && e.code === "Space") return e.preventDefault();
+        };
+        window.addEventListener("keydown", preventSpaceScroll);
+        return () => {
+            window.removeEventListener("keydown", preventSpaceScroll)
+        }
+    }, [isRunning]);
+
+    useEffect(() => {
+        recordWeakKeyError(typed, words);
+    },[typed, words]);
+
     useEffect(() => {
         if (areWordsFinished) {
             console.log("Words are Finished...");
@@ -63,7 +80,7 @@ const useEngine = ({ TimeCount, wordCount, params }: { TimeCount: number, wordCo
         updateWords,
         resetCountdown,
         resetTotalTyped
-    ])
+    ]);
 
     return {
         state,
@@ -76,4 +93,4 @@ const useEngine = ({ TimeCount, wordCount, params }: { TimeCount: number, wordCo
     }
 };
 
-export default useEngine;
+export default useEngine; 

@@ -12,10 +12,14 @@ const bebas = Bebas_Neue({
     subsets: ["latin"],
 });
 
+const user = JSON.parse(
+    localStorage.getItem("user") || "{}"
+)
+
 const profile = {
     id: crypto.randomUUID(),
-    name: "Abdelrhman Khaled",
-    email: "abdelrhmanghanem@gmail.com"
+    name: user.name,
+    email: user.email
 }
 
 type WPMData = {
