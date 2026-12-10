@@ -1,12 +1,21 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 import { keyboardRows } from "@/data/fingerMapping"
+import { useEffect, useState } from "react";
 
 
 function WeakKeys() {
-    const weakKeys = JSON.parse(
-        localStorage.getItem("weak-keys") || "{}"
-    )
-    console.log(weakKeys)
+     const [weakKeys, setWeakKeys] = useState<Record<string, number>>({});
+
+    useEffect(() => {
+        try {
+            const savedKeys = localStorage.getItem("weak-keys");
+            setWeakKeys(savedKeys ? JSON.parse(savedKeys) : {});
+        } catch (error) {
+            console.error("Failed to read weak keys:", error);
+            setWeakKeys({});
+        }
+    }, []);
     return (
     <div className="flex flex-col gap-3">
         {
