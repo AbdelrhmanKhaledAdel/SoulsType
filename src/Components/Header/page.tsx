@@ -16,9 +16,16 @@ const bebas = Bebas_Neue({
 
 function Header() {
   const [isFixed, setIsFixed] = useState(false);
-  const user = JSON.parse(
-    localStorage.getItem("user") || "{}"
-  );
+  const [user, setUser] = useState("{}");
+
+  useEffect(() => {
+    const storedUser = window.localStorage.getItem("user");
+
+    if (storedUser) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
 
   const links = [
     {
