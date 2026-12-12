@@ -12,12 +12,12 @@ const useEngine = ({ TimeCount, wordCount, params }: { TimeCount: number, wordCo
     const [state, setState] = useState<State>("start");
     const { words, updateWords } = useWords(wordCount, params);
     const { timeLeft, startCountdown, resetCountdown } = useCountDwonTimer(TimeCount);
-    const { typed, cursor, clearTyped, resetTotalTyped, totalTyped } = useTyping(state !== "finish");
+    const { typed, cursor, clearTyped, resetTotalTyped, totalTyped } = useTyping(state !== "finish" && words.length > 0);
     // Errors Words
     const [errors, setErrors] = useState(0);
     // Start State & Words Finished
     const isStarting = state === "start" && cursor > 0;
-    const areWordsFinished = cursor === words.length;
+    const areWordsFinished = words.length > 0 && cursor === words.length;
 
     const sumErrors = useCallback(() => {
         const wordsReached = words.substring(0, cursor);

@@ -28,7 +28,7 @@ const ArrowUpButton = () => {
     return (
         <button
             onClick={handleUpClick}
-            className={`fixed bg-[#192060] text-white p-2 rounded-full cursor-pointer
+            className={`fixed bg-main text-white p-2 rounded-full cursor-pointer
             transition-all duration-300
             ${scroll ? "right-4 bottom-6" : "-right-20 bottom-6"}`}
         >

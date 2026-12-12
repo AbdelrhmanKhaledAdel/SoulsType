@@ -1,38 +1,74 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
+"use client";
+
 import { useState } from "react";
-import { validation } from "@/utils/validation";
 import { useRouter } from "next/navigation";
+import { validation } from "@/utils/validation";
+
+type FormState = {
+  name: string;
+  password: string;
+  confirmPassword: string;
+  email: string;
+};
+
+type FormErrors = Record<keyof FormState, string>;
+
+const initialState: FormState = {
+  name: "",
+  password: "",
+  confirmPassword: "",
+  email: "",
+};
+
+const initialErrors: FormErrors = {
+  name: "",
+  password: "",
+  confirmPassword: "",
+  email: "",
+};
 
 export const useForm = () => {
-    const [state, setState] = useState({
-        name: "",
-        password: "",
-        confirmPassword: "",
-        email: ""
-    });
+  const [state, setState] = useState<FormState>(initialState);
+  const [error, setError] = useState<FormErrors>(initialErrors);
 
-    const [error, setError] = useState({
-        name: "",
-        password: "",
-        confirmPassword: "",
-        email: ""
-    });
+  const router = useRouter();
 
-    const router = useRouter();
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-    const handleSubmit = (e: { preventDefault: () => void; }) => {
-        e.preventDefault();
-        const vlaidate = validation(state);
-        setError(vlaidate);
-        if(state) localStorage.setItem("user", JSON.stringify(state));
-        if(vlaidate) router.push("/profile")
-    }
+    const errors = validation(state);
+    setError(errors);
+
+    const isValid = Object.values(errors).every(
+      (message) => message === ""
+    );
+
+    if (!isValid) return;
     
-    const handleChange = (e: {
-        persist(): unknown; target: { name: string; value: string; }; 
-    }) => {
-        e.persist()
-        setState(state => ({ ...state, [e.target.name]: e.target.value }));
-    }
+    const { password, confirmPassword, ...user } = state;
 
-    return [state, handleChange, handleSubmit, error]
-}
+    localStorage.setItem("user", JSON.stringify(user));
+
+    router.push("/profile");
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = e.target;
+
+    setState((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  return {
+    state,
+    error,
+    handleChange,
+    handleSubmit,
+  };
+};
