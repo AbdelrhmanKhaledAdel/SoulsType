@@ -4,11 +4,13 @@ import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-type value = {name: string; email: string; password: string; confirmPassword: string}
-type error = {name: string; email: string; password: string; confirmPassword: string};
-
 const Form = () => {
-    const [values, handleChange, handleSubmit, error] = useForm() as unknown as [value, () => void, () => void, error];
+const {
+  state: values,
+  handleChange,
+  handleSubmit,
+  error,
+} = useForm();
     const [showPassword, setShowPassword] = useState(false)
 
     return (
