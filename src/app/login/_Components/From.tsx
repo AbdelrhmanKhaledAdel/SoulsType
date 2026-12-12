@@ -5,12 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const Form = () => {
-const {
-  state: values,
-  handleChange,
-  handleSubmit,
-  error,
-} = useForm();
+    const { state: values, handleChange, handleSubmit, error } = useForm();
     const [showPassword, setShowPassword] = useState(false)
 
     return (
