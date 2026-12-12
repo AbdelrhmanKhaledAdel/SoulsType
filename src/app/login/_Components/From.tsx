@@ -8,7 +8,7 @@ type value = {name: string; email: string; password: string; confirmPassword: st
 type error = {name: string; email: string; password: string; confirmPassword: string};
 
 const Form = () => {
-    const [values, handleChange, handleSubmit, error] = useForm() as [value, () => void, () => void, error];
+    const [values, handleChange, handleSubmit, error] = useForm() as unknown as [value, () => void, () => void, error];
     const [showPassword, setShowPassword] = useState(false)
 
     return (
